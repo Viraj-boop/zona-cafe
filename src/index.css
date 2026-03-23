@@ -1,0 +1,182 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&family=Noto+Kufi+Arabic:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 35 30% 96%;
+    --foreground: 25 20% 12%;
+
+    --card: 35 25% 94%;
+    --card-foreground: 25 20% 12%;
+
+    --popover: 35 30% 96%;
+    --popover-foreground: 25 20% 12%;
+
+    --primary: 25 20% 12%;
+    --primary-foreground: 35 30% 96%;
+
+    --secondary: 35 20% 90%;
+    --secondary-foreground: 25 20% 12%;
+
+    --muted: 35 15% 91%;
+    --muted-foreground: 25 10% 45%;
+
+    --accent: 36 70% 55%;
+    --accent-foreground: 25 20% 12%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 35 20% 88%;
+    --input: 35 20% 88%;
+    --ring: 36 70% 55%;
+
+    --radius: 0.75rem;
+
+    --cream: 35 30% 96%;
+    --cream-dark: 35 25% 90%;
+    --brown: 25 20% 12%;
+    --brown-light: 25 15% 30%;
+    --gold: 36 70% 55%;
+    --gold-light: 36 60% 70%;
+    --gold-glow: 36 80% 50%;
+    --warm-white: 40 30% 98%;
+
+    --shadow-soft: 0 4px 20px -4px hsl(25 20% 12% / 0.08);
+    --shadow-card: 0 8px 30px -8px hsl(25 20% 12% / 0.1);
+    --shadow-elevated: 0 16px 50px -12px hsl(25 20% 12% / 0.15);
+    --shadow-gold: 0 8px 30px -8px hsl(36 70% 55% / 0.3);
+
+    --font-display: 'Playfair Display', serif;
+    --font-body: 'Inter', sans-serif;
+    --font-arabic: 'Noto Kufi Arabic', sans-serif;
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  [dir="rtl"] {
+    font-family: var(--font-arabic), var(--font-body), sans-serif;
+  }
+}
+
+@layer components {
+  .font-display {
+    font-family: var(--font-display), serif;
+  }
+
+  .font-arabic {
+    font-family: var(--font-arabic), sans-serif;
+  }
+
+  .section-padding {
+    @apply px-5 py-16 md:px-8 md:py-24 lg:px-16 lg:py-32;
+  }
+
+  .container-narrow {
+    @apply max-w-6xl mx-auto;
+  }
+
+  .whatsapp-btn {
+    @apply inline-flex items-center gap-2 px-6 py-3 rounded-full font-medium text-sm
+           transition-all duration-300 ease-out
+           bg-[#25D366] text-[hsl(var(--warm-white))]
+           hover:bg-[#20bd5a] hover:shadow-lg hover:-translate-y-0.5
+           active:translate-y-0 active:shadow-md;
+  }
+
+  .whatsapp-btn-outline {
+    @apply inline-flex items-center gap-2 px-5 py-2.5 rounded-full font-medium text-xs
+           transition-all duration-300 ease-out
+           border border-[#25D366] text-[#25D366]
+           hover:bg-[#25D366] hover:text-[hsl(var(--warm-white))]
+           hover:-translate-y-0.5;
+  }
+
+  .gold-accent {
+    color: hsl(var(--gold));
+  }
+
+  .bg-gold-gradient {
+    background: linear-gradient(135deg, hsl(var(--gold)), hsl(var(--gold-light)));
+  }
+
+  .text-gradient-gold {
+    background: linear-gradient(135deg, hsl(var(--gold)), hsl(var(--gold-glow)));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .card-premium {
+    @apply rounded-2xl overflow-hidden transition-all duration-500 ease-out;
+    background: hsl(var(--warm-white));
+    box-shadow: var(--shadow-soft);
+  }
+
+  .card-premium:hover {
+    box-shadow: var(--shadow-elevated);
+    transform: translateY(-4px);
+  }
+}
+
+@layer utilities {
+  .animate-fade-up {
+    animation: fadeUp 0.6s ease-out both;
+  }
+
+  .animate-fade-up-delay-1 {
+    animation: fadeUp 0.6s ease-out 0.1s both;
+  }
+
+  .animate-fade-up-delay-2 {
+    animation: fadeUp 0.6s ease-out 0.2s both;
+  }
+
+  .animate-fade-up-delay-3 {
+    animation: fadeUp 0.6s ease-out 0.3s both;
+  }
+
+  .animate-float {
+    animation: float 3s ease-in-out infinite;
+  }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
